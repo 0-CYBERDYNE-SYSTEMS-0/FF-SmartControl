@@ -29,3 +29,6 @@ iw
 # Build essentials for native modules
 build-essential
 python3-dev
+# sd-notify (npm dep) compiles notify.cc against systemd/sd-daemon.h;
+# without this header package `npm ci` fails on a stock bookworm chroot.
+libsystemd-dev
