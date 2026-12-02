@@ -21,19 +21,32 @@ Before you begin, gather these items:
 
 ---
 
-## Step 1: Flash the SD Card
+## Step 1: Prepare the SD Card
 
-"Flashing" means copying the FarmPal system onto your SD card.
+If you received a pre-flashed card from us, skip to [Step 2](#step-2-connect-the-hardware).
 
-### Download the Image
+### Build from source
 
-1. Go to the FarmPal download page
-2. Download the latest `farmpal-image.img.xz` file
-3. Save it to your computer (this may take a few minutes)
+Boot your Pi with Raspberry Pi OS Bookworm (64-bit) and connect it to the internet.
+Open a terminal on the Pi and run these commands.
+
+```sh
+git clone https://github.com/0-CYBERDYNE-SYSTEMS-0/FF-SmartControl
+cd FF-SmartControl
+sudo ./scripts/install.sh
+sudo systemctl start farmpal
+```
+
+The script installs Node.js 20 if needed and sets up the rest of FarmPal.
+Once FarmPal starts, open `http://127.0.0.1:3392` in a browser on the Pi for the setup wizard.
+
+### Download the image when it is published
+
+Get `farmpal-image.img.xz` from [GitHub Releases](https://github.com/0-CYBERDYNE-SYSTEMS-0/FF-SmartControl/releases) (image download available after the v1.0.0 release is published).
 
 ### Flash the Card
 
-You need a program to flash the image onto the SD card.
+Once you have the image, use one of these programs to copy it onto your SD card.
 
 **Option A: Balena Etcher (Easiest)**
 1. Download [Balena Etcher](https://etcher.balena.io/) for free
@@ -75,7 +88,7 @@ Before turning on the Pi, connect everything:
 ### Full Connection (for growing):
 1. Connect the Pi to your router with an Ethernet cable
 2. Connect your USB relay board to the Pi's USB port
-3. Connect your sensors to the relay board following the wiring diagrams in the HARDWARE guide
+3. Connect your sensors to the relay board. Follow the wiring diagrams in the [hardware guide](HARDWARE.md).
 4. Connect the power supply — but **do not turn it on yet**
 
 ---
@@ -91,6 +104,11 @@ Now you are ready to turn on FarmPal for the first time.
 **How do you know it's ready?**
 
 The green activity light on the Pi will blink steadily after 1-2 minutes. If you connect a monitor via HDMI, you will see the FarmPal logo appear.
+
+> **If the power goes out**\
+> FarmPal runs as a systemd service and starts when the Pi boots.\
+> After an E-stop, FarmPal tells each relay to return to its safe state.\
+> Treat any unplugged pump's state as unknown until you check the dashboard.
 
 ---
 
@@ -138,10 +156,13 @@ The first time you open FarmPal, you will see the setup wizard. This takes about
 - If your network is not listed, click **Enter network name manually**
 
 **Screen 5: AI Provider**
-- Select how FarmPal gets its instructions:
-  - **Ollama (Local)** — Recommended. Runs AI on your Pi (free, works offline)
-  - **Cloud AI** — Uses OpenAI or Anthropic (requires internet and API key)
-- For first setup, choose **Ollama (Local)**
+- For AI suggestions, choose **Ollama (Local)** or **Cloud AI**.
+
+> **Do I need internet?**
+>
+> Rules, readings, and plug switching work offline with no AI key.
+> For AI suggestions, you need either a cloud API key or Ollama on your Pi.
+> Cloud AI needs an internet connection. Ollama only needs internet to install it and download its model.
 
 **Screen 6: Telegram** (optional)
 - Telegram lets you control FarmPal from your phone
@@ -226,7 +247,7 @@ For observation only. FarmPal watches and logs data but does not take any action
 
 ## Getting Help
 
-If something is not working, try the TROUBLESHOOTING guide (accessible from **Settings → Help → Troubleshooting**).
+If something is not working, try the [troubleshooting guide](TROUBLESHOOTING.md). You can also find it under **Settings → Help → Troubleshooting**.
 
 For additional support:
 - Visit [farmpal.io/support](https://farmpal.io/support)
@@ -244,7 +265,7 @@ Now you can:
 - Check sensor charts to understand your grow environment
 - Configure alerts for temperature extremes
 
-The HARDWARE guide has wiring diagrams for common sensor and relay setups.
+The [hardware guide](HARDWARE.md) has wiring diagrams for common sensor and relay setups.
 
 ---
 
@@ -256,7 +277,7 @@ The HARDWARE guide has wiring diagrams for common sensor and relay setups.
 | Default port | 3392 |
 | Admin password | Set during wizard |
 | Where is data stored? | On the SD card in the Pi |
-| Does it work offline? | Yes, core features work without internet |
+| Does it work offline? | Yes. Rules, readings, and plug switching work without internet or an AI key. |
 | Can I use WiFi instead of Ethernet? | Yes, configure in the wizard or Settings |
 
 ---
